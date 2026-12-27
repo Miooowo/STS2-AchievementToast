@@ -1,11 +1,13 @@
-# 给你的模组加 Steam 风格成就弹窗
+English | [中文](README_CN.md)
 
-软依赖：玩家装了“Steam 成就弹窗”（0.2.0 以上）就弹窗，没装也不影响你的模组。
+# Add Steam-style achievement notifications to your mod
 
-## 接入
+This is a soft dependency. Players who have SteamAchievementToast (0.2.0 or later) see the notifications, and your mod works normally for everyone else.
 
-1. 把 [SteamToast.cs](SteamToast.cs) 复制进你的项目，改掉命名空间和 `ModId`（和你的清单 id 一致）。
-2. 在模组初始化里注册成就：
+## Setup
+
+1. Copy [SteamToast.cs](SteamToast.cs) into your project, then change the namespace and `ModId` (it must match the id in your manifest).
+2. Register your achievements in your mod initializer:
 
    ```csharp
    SteamToast.Register(
@@ -16,35 +18,35 @@
        gold: true);
    ```
 
-   文案放在你自己 pck 的 `res://你的模组id/localization/zhs/achievements.json`，游戏会自动合并进原版的表。
-   不做多语言时，直接写 `() => "第一次茶会"` 也行。
+   Put the text in your own pck at `res://YourModId/localization/eng/achievements.json`. The game merges it into the base table automatically.
+   If you don't need localization, a plain `() => "First Tea"` works too.
 
-3. 达成时解锁：
+3. Unlock an achievement when the player earns it:
 
    ```csharp
    SteamToast.Unlock("first_tea");
    ```
 
-**不要**把 `SteamAchievementToast` 写进清单的 `dependencies`。那是硬依赖，玩家没装时游戏会拒绝加载你的模组。
-两个模组谁先加载都可以。
+**Do not** list `SteamAchievementToast` under `dependencies` in your manifest. That makes it a hard dependency, and the game will refuse to load your mod for players who don't have it.
+The two mods can load in either order.
 
-## 参数
+## Parameters
 
-| 参数 | 说明 |
+| Parameter | Description |
 |---|---|
-| `id` | 模组内唯一，发布后不要改，解锁记录靠它识别 |
-| `title`、`description` | 弹窗时才读取。两项合计最多显示 3 行，放不下会省略 |
-| `icon` | 正方形，建议不小于 176×176。不传就用游戏图标 |
-| `gold` | 旋转金光，适合高难度成就 |
+| `id` | Unique within your mod. Don't change it after release, because unlock records rely on it |
+| `title`, `description` | Read only when the notification is shown. Together they can take up to 3 lines, and anything longer is cut off with an ellipsis |
+| `icon` | Square, 176×176 or larger recommended. Defaults to the game icon |
+| `gold` | Rotating golden glow, meant for hard achievements |
 
-## 规则
+## Rules
 
-- 每个存档位只弹一次。`Unlock` 第一次返回 `true`，之后返回 `false`，可以放心重复调用。
-- 没装弹窗模组时，`Unlock` 和 `IsUnlocked` 都返回 `false`，也不会留下记录。不要用它们控制玩法或发奖励。
-- 联机时同一段逻辑会在每个玩家的机器上运行，调用前先判断是不是本机玩家达成的。
-- 每日挑战和自定义局不会自动排除，需要的话自己判断：`GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)`。
-- 在主线程调用。
+- Each achievement shows once per profile. `Unlock` returns `true` the first time and `false` after that, so it is safe to call repeatedly.
+- Without SteamAchievementToast installed, `Unlock` and `IsUnlocked` both return `false` and nothing is recorded. Don't use them to control gameplay or grant rewards.
+- In multiplayer, the same logic runs on every player's machine. Check that the local player earned the achievement before you call `Unlock`.
+- Daily runs and custom runs are not excluded automatically. To exclude them, check `GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)` yourself.
+- Call everything from the main thread.
 
-## 测试
+## Testing
 
-游戏控制台输入 `achievement unlock 你的模组id:成就id`，只弹窗，不写记录。
+Enter `achievement unlock YourModId:achievement_id` in the game console. This only shows the notification and doesn't record an unlock.
