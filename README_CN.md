@@ -17,7 +17,7 @@
 
 ## 安装
 
-需要游戏 0.115.0 或以上。从 Releases 下载 zip，解压到游戏目录的 `mods` 文件夹：
+需要游戏 0.111.1 或以上。从 Releases 下载 zip，解压到游戏目录的 `mods` 文件夹：
 
 ```
 Slay the Spire 2/mods/SteamAchievementToast/

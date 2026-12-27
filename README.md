@@ -17,7 +17,7 @@ Achievements with the golden glow: Unnecessary Clutter, The Perfect Deck, A Lot 
 
 ## Installation
 
-Requires game version 0.115.0 or later. Download the zip from Releases and extract it into the `mods` folder in your game directory:
+Requires game version 0.111.1 or later. Download the zip from Releases and extract it into the `mods` folder in your game directory:
 
 ```
 Slay the Spire 2/mods/SteamAchievementToast/

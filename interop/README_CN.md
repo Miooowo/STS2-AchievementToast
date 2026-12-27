@@ -44,7 +44,7 @@
 - 每个存档位只弹一次。`Unlock` 第一次返回 `true`，之后返回 `false`，可以放心重复调用。
 - 没装弹窗模组时，`Unlock` 和 `IsUnlocked` 都返回 `false`，也不会留下记录。不要用它们控制玩法或发奖励。
 - 联机时同一段逻辑会在每个玩家的机器上运行，调用前先判断是不是本机玩家达成的。
-- 每日挑战和自定义局不会自动排除，需要的话自己判断：`GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)`。
+- 每日挑战和自定义局不会自动排除，需要的话自己判断：0.115.0 用 `GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)`，0.111.1 用 `player.RunState.GameMode.AreAchievementsAndEpochsLocked()`。
 - 在主线程调用。
 
 ## 测试

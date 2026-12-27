@@ -34,7 +34,7 @@ internal static class Unlocks
             ToastStack.Show(ToToast(achievement));
             return;
         }
-        if (player != null && GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState))
+        if (player != null && RunCompat.AreAchievementsLocked(player.RunState))
         {
             return;
         }

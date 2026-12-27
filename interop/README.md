@@ -44,7 +44,7 @@ The two mods can load in either order.
 - Each achievement shows once per profile. `Unlock` returns `true` the first time and `false` after that, so it is safe to call repeatedly.
 - Without SteamAchievementToast installed, `Unlock` and `IsUnlocked` both return `false` and nothing is recorded. Don't use them to control gameplay or grant rewards.
 - In multiplayer, the same logic runs on every player's machine. Check that the local player earned the achievement before you call `Unlock`.
-- Daily runs and custom runs are not excluded automatically. To exclude them, check `GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)` yourself.
+- Daily runs and custom runs are not excluded automatically. To exclude them, check it yourself with `GameModeHelper.AreAchievementsAndEpochsLockedForRun(player.RunState)` on 0.115.0, or `player.RunState.GameMode.AreAchievementsAndEpochsLocked()` on 0.111.1.
 - Call everything from the main thread.
 
 ## Testing
