@@ -1,0 +1,12 @@
+{
+  "id": "SteamAchievementToast",
+  "name": "Steam 成就弹窗",
+  "author": "ClockCycas",
+  "description": "解锁成就时，从右下角弹出仿 Steam 样式的成就弹窗，高难度成就带旋转金光。游戏目前停用了成就解锁，本模组补回判定，并单独记录，不改动游戏存档。其他模组可以通过接口加入自己的成就。",
+  "version": "0.2.0",
+  "min_game_version": "0.115.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

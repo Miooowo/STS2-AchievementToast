@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SteamAchievementToast</AssemblyName>
+    <RootNamespace>SteamAchievementToast</RootNamespace>
+    <Version>0.2.0</Version>
+    <DebugType>none</DebugType>
+    <Sts2Dir Condition="'$(Sts2Dir)' == ''">F:\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
+    <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+    <DeployToGame Condition="'$(DeployToGame)' == ''">true</DeployToGame>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="$(Sts2DataDir)\sts2.dll" Private="false" />
+    <Reference Include="GodotSharp" HintPath="$(Sts2DataDir)\GodotSharp.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Sts2DataDir)\0Harmony.dll" Private="false" />
+    <Compile Remove="interop\**" />
+    <EmbeddedResource Include="assets\*" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="DeployMod" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\SteamAchievementToast.json" DestinationFolder="$(Sts2Dir)\mods\SteamAchievementToast" />
+  </Target>
+</Project>
