@@ -6,7 +6,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>SteamAchievementToast</AssemblyName>
     <RootNamespace>SteamAchievementToast</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <DebugType>none</DebugType>
     <Sts2Dir Condition="'$(Sts2Dir)' == ''">F:\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
     <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
